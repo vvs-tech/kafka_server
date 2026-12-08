@@ -218,89 +218,101 @@ services:
       timeout: 5s
       retries: 5
 
-  kafka-producer:
-    image: st45/kafka-producer
-    container_name: kafka-producer-service
-    ports:
-      - "8080:8080"
-    environment:
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: "broker-1:19092,broker-2:19092,broker-3:19092"
-#      SPRING_KAFKA_BOOTSTRAP_SERVERS: "stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092"
-      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "NO_SSL"
-#      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "SSL"
-#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs/kafka.truststore.jks"
-#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
-#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs/kafka.keystore.jks"
-#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
-#      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
-      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs_v2/truststore.pfx"
-      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "n0MtVs!wafe0w"
-      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs_v2/keystore.pfx"
-      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "n0MtVs!wafe0w"
-      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "n0MtVs!wafe0w"
-      FREQUENCY_OF_EMPTY_VALUES: 7
-      EMPTY_VALUES_MODE: false
-      DATE_TIME_FOR_HEADER_FORMAT_DATETIME: false
-      DATE_TIME_FOR_HEADER_FORMAT_ISO: false
-      DATE_TIME_FOR_HEADER_FORMAT_MICRO: false
-      DATE_TIME_FOR_HEADER_FORMAT_MIX: true
-#      JAVA_OPTS: |
-#        -Djavax.net.ssl.keyStore=/certs_v2/keystore.pfx
-#        -Djavax.net.ssl.keyStoreType=PKCS12
-#        -Djavax.net.ssl.keyStorePassword="n0MtVs!wafe0w"
-#        -Djavax.net.ssl.trustStore=/certs_v2/truststore.pfx
-#        -Djavax.net.ssl.trustStoreType=PKCS12
-#        -Djavax.net.ssl.trustStorePassword="n0MtVs!wafe0w"
-      APP_TOPIC: "sandbox"
-      APP_PARTITION: "0"
-      APP_INTERVAL_MS: "5000"
-      REDIS_TTL_MSG_SEC: 3600
-    volumes:
-      - ./certs:/certs:ro
-      - ./certs_v2:/certs_v2:ro
-    depends_on:
-#      - kafka-init
-      - broker-1
-      - broker-2
-      - broker-3
-    networks:
-      - default
-
-  kafka-producer-2:
-    image: st45/kafka-producer
-    container_name: kafka-producer-service-2
-    ports:
-      - "8086:8080"
-    environment:
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: "broker-1:19092,broker-2:19092,broker-3:19092"
-#      SPRING_KAFKA_BOOTSTRAP_SERVERS: "stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092"
-      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "NO_SSL"
-#      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "SSL"
-      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs_v2/truststore.pfx"
-      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "n0MtVs!wafe0w"
-      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs_v2/keystore.pfx"
-      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "n0MtVs!wafe0w"
-      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "n0MtVs!wafe0w"
-      FREQUENCY_OF_EMPTY_VALUES: 90000000
-      EMPTY_VALUES_MODE: false
-      DATE_TIME_FOR_HEADER_FORMAT_DATETIME: true
-      DATE_TIME_FOR_HEADER_FORMAT_ISO: false
-      DATE_TIME_FOR_HEADER_FORMAT_MICRO: false
-      DATE_TIME_FOR_HEADER_FORMAT_MIX: false
-      APP_TOPIC: "sandbox"
-      APP_PARTITION: "0"
-      APP_INTERVAL_MS: "5000"
-      REDIS_TTL_MSG_SEC: 3600
-    volumes:
-      - ./certs:/certs:ro
-      - ./certs_v2:/certs_v2:ro
-    depends_on:
-      #      - kafka-init
-      - broker-1
-      - broker-2
-      - broker-3
-    networks:
-      - default
+#  kafka-producer:
+#    image: st45/kafka-producer
+#    container_name: kafka-producer-service
+#    ports:
+#      - "8080:8080"
+#    environment:
+#      SPRING_KAFKA_BOOTSTRAP_SERVERS: "broker-1:19092,broker-2:19092,broker-3:19092"
+##      SPRING_KAFKA_BOOTSTRAP_SERVERS: "stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092"
+#      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "NO_SSL"
+##      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "SSL"
+##      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs/kafka.truststore.jks"
+##      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
+##      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs/kafka.keystore.jks"
+##      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
+##      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
+#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs_v2/truststore.pfx"
+#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "n0MtVs!wafe0w"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs_v2/keystore.pfx"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "n0MtVs!wafe0w"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "n0MtVs!wafe0w"
+#      FREQUENCY_OF_EMPTY_VALUES: 1
+#      EMPTY_VALUES_MODE: false
+#      DATE_TIME_FOR_HEADER_FORMAT_DATETIME: false
+#      DATE_TIME_FOR_HEADER_FORMAT_ISO: false
+#      DATE_TIME_FOR_HEADER_FORMAT_MICRO: false
+#      DATE_TIME_FOR_HEADER_FORMAT_MIX: true
+#      MAXIMUM_NUMBER_OF_ARRAY_ELEMENTS: 2
+#      CARDINALITY_KEY_FOR_KAFKA_TOPIC: 5
+#      GENERATE_DATETIME_NUMBER_OF_DAYS: 1
+#      GENERATE_DATETIME_NUMBER_OF_HOURS: 2
+#      GENERATE_DATETIME_NUMBER_OF_MINUTES: 2
+#      GENERATE_DATETIME_NUMBER_OF_SECONDS: 2
+##      JAVA_OPTS: |
+##        -Djavax.net.ssl.keyStore=/certs_v2/keystore.pfx
+##        -Djavax.net.ssl.keyStoreType=PKCS12
+##        -Djavax.net.ssl.keyStorePassword="n0MtVs!wafe0w"
+##        -Djavax.net.ssl.trustStore=/certs_v2/truststore.pfx
+##        -Djavax.net.ssl.trustStoreType=PKCS12
+##        -Djavax.net.ssl.trustStorePassword="n0MtVs!wafe0w"
+#      APP_TOPIC: "sandbox"
+#      APP_PARTITION: "0"
+#      APP_INTERVAL_MS: "5000"
+#      REDIS_TTL_MSG_SEC: 3600
+#    volumes:
+#      - ./certs:/certs:ro
+#      - ./certs_v2:/certs_v2:ro
+#    depends_on:
+##      - kafka-init
+#      - broker-1
+#      - broker-2
+#      - broker-3
+#    networks:
+#      - default
+#
+#  kafka-producer-2:
+#    image: st45/kafka-producer
+#    container_name: kafka-producer-service-2
+#    ports:
+#      - "8086:8080"
+#    environment:
+#      SPRING_KAFKA_BOOTSTRAP_SERVERS: "broker-1:19092,broker-2:19092,broker-3:19092"
+##      SPRING_KAFKA_BOOTSTRAP_SERVERS: "stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092"
+#      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "NO_SSL"
+##      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "SSL"
+#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs_v2/truststore.pfx"
+#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "n0MtVs!wafe0w"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs_v2/keystore.pfx"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "n0MtVs!wafe0w"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "n0MtVs!wafe0w"
+#      FREQUENCY_OF_EMPTY_VALUES: 90000000
+#      EMPTY_VALUES_MODE: false
+#      DATE_TIME_FOR_HEADER_FORMAT_DATETIME: true
+#      DATE_TIME_FOR_HEADER_FORMAT_ISO: false
+#      DATE_TIME_FOR_HEADER_FORMAT_MICRO: false
+#      DATE_TIME_FOR_HEADER_FORMAT_MIX: false
+#      MAXIMUM_NUMBER_OF_ARRAY_ELEMENTS: 5
+#      CARDINALITY_KEY_FOR_KAFKA_TOPIC: 5
+#      GENERATE_DATETIME_NUMBER_OF_DAYS: 365
+#      GENERATE_DATETIME_NUMBER_OF_HOURS: 24
+#      GENERATE_DATETIME_NUMBER_OF_MINUTES: 60
+#      GENERATE_DATETIME_NUMBER_OF_SECONDS: 60
+#      APP_TOPIC: "sandbox"
+#      APP_PARTITION: "0"
+#      APP_INTERVAL_MS: "5000"
+#      REDIS_TTL_MSG_SEC: 3600
+#    volumes:
+#      - ./certs:/certs:ro
+#      - ./certs_v2:/certs_v2:ro
+#    depends_on:
+#      #      - kafka-init
+#      - broker-1
+#      - broker-2
+#      - broker-3
+#    networks:
+#      - default
 
   clickhouse-server:
     image: clickhouse/clickhouse-server:latest
@@ -355,77 +367,77 @@ services:
 ##      retries: 30
 #    restart: on-failure
 
-  kafka-consumer:
-    image: st45/kafka-consumer
-    container_name: kafka-consumer-service
-    ports:
-      - "8081:8080"
-    environment:
-#      SPRING_KAFKA_BOOTSTRAP_SERVERS: "broker-1:19092,broker-2:19092,broker-3:19092"
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: "stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092"
-      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "SSL"
-#      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "NO_SSL"
-#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs/kafka.truststore.jks"
-#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
-#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs/kafka.keystore.jks"
-#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
-#      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
-      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs_v2/truststore.pfx"
-      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "n0MtVs!wafe0w"
-      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs_v2/keystore.pfx"
-      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "n0MtVs!wafe0w"
-      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "n0MtVs!wafe0w"
-      SPRING_KAFKA_CONSUMER_GROUP_ID: "clickhouse-group"
-      KAFKA_TOPIC: "sandbox"
-#      CLICKHOUSE_URL: "jdbc:clickhouse://stpimc-00chp001.innodev.local:8443/default?ssl=true&sslMode=STRICT"
-#      CLICKHOUSE_USER: "fs2_admin"
-#      CLICKHOUSE_PASSWORD: "ST^a@TbkBae%uScIiOX(*W#cnOERIV1DaBP5XB85c~~V6_IxPQiqq~g_YxPsML37"
-      CLICKHOUSE_URL: "jdbc:clickhouse://stpimc-00chp009.innodev.local:8443/default?ssl=true&sslMode=STRICT"
-      CLICKHOUSE_USER: "admin"
-      CLICKHOUSE_PASSWORD: "QMYk1p90y2$TumihTtAStuUoXp@Y6!QcxbbXDo4s03$WWRmyCOvFwColF8LpbuhGH"
-      CLICKHOUSE_BATCH_SIZE: "1000"
-      CLICKHOUSE_BATCH_TIMEOUT_MS: "5000"
+#  kafka-consumer:
+#    image: st45/kafka-consumer
+#    container_name: kafka-consumer-service
+#    ports:
+#      - "8081:8080"
+#    environment:
+##      SPRING_KAFKA_BOOTSTRAP_SERVERS: "broker-1:19092,broker-2:19092,broker-3:19092"
+#      SPRING_KAFKA_BOOTSTRAP_SERVERS: "stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092"
+#      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "SSL"
+##      SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: "NO_SSL"
+##      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs/kafka.truststore.jks"
+##      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
+##      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs/kafka.keystore.jks"
+##      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
+##      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "wAUyWEpL<>tWU9VxcAipcZP"
+#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: "/certs_v2/truststore.pfx"
+#      SPRING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: "n0MtVs!wafe0w"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: "/certs_v2/keystore.pfx"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: "n0MtVs!wafe0w"
+#      SPRING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: "n0MtVs!wafe0w"
+#      SPRING_KAFKA_CONSUMER_GROUP_ID: "clickhouse-group"
+#      KAFKA_TOPIC: "sandbox"
+##      CLICKHOUSE_URL: "jdbc:clickhouse://stpimc-00chp001.innodev.local:8443/default?ssl=true&sslMode=STRICT"
+##      CLICKHOUSE_USER: "fs2_admin"
+##      CLICKHOUSE_PASSWORD: "ST^a@TbkBae%uScIiOX(*W#cnOERIV1DaBP5XB85c~~V6_IxPQiqq~g_YxPsML37"
+#      CLICKHOUSE_URL: "jdbc:clickhouse://stpimc-00chp009.innodev.local:8443/default?ssl=true&sslMode=STRICT"
+#      CLICKHOUSE_USER: "admin"
+#      CLICKHOUSE_PASSWORD: "QMYk1p90y2$TumihTtAStuUoXp@Y6!QcxbbXDo4s03$WWRmyCOvFwColF8LpbuhGH"
+#      CLICKHOUSE_BATCH_SIZE: "1000"
+#      CLICKHOUSE_BATCH_TIMEOUT_MS: "5000"
+##      JAVA_TOOL_OPTIONS: >
+##        -Djavax.net.ssl.trustStore=/certs/kafka.truststore.jks
+##        -Djavax.net.ssl.trustStorePassword=wAUyWEpL<>tWU9VxcAipcZP
+##        -Djavax.net.ssl.keyStore=/certs/kafka.keystore.jks
+##        -Djavax.net.ssl.keyStorePassword=wAUyWEpL<>tWU9VxcAipcZP
+##        -Djavax.net.debug=ssl
 #      JAVA_TOOL_OPTIONS: >
-#        -Djavax.net.ssl.trustStore=/certs/kafka.truststore.jks
-#        -Djavax.net.ssl.trustStorePassword=wAUyWEpL<>tWU9VxcAipcZP
-#        -Djavax.net.ssl.keyStore=/certs/kafka.keystore.jks
-#        -Djavax.net.ssl.keyStorePassword=wAUyWEpL<>tWU9VxcAipcZP
+#        -Djavax.net.ssl.trustStore=/certs_v2/truststore.jks
+#        -Djavax.net.ssl.trustStorePassword=n0MtVs!wafe0w
+#        -Djavax.net.ssl.keyStore=/certs_v2/keystore.jks
+#        -Djavax.net.ssl.keyStorePassword=n0MtVs!wafe0w
 #        -Djavax.net.debug=ssl
-      JAVA_TOOL_OPTIONS: >
-        -Djavax.net.ssl.trustStore=/certs_v2/truststore.jks
-        -Djavax.net.ssl.trustStorePassword=n0MtVs!wafe0w
-        -Djavax.net.ssl.keyStore=/certs_v2/keystore.jks
-        -Djavax.net.ssl.keyStorePassword=n0MtVs!wafe0w
-        -Djavax.net.debug=ssl
-#      SPRING_DATASOURCE_CLICKHOUSE_URL: "jdbc:clickhouse://clickhouse-server:8123/default"
-#      SPRING_DATASOURCE_CLICKHOUSE_USERNAME: "default"
-#      SPRING_DATASOURCE_CLICKHOUSE_PASSWORD: "default"
-      SPRING_DATA_REDIS_HOST: redis-for-kafka
-      SPRING_DATA_REDIS_PORT: 6379
-      SPRING_DATA_REDIS_TIMEOUT: 5000
-      SPRING_DATA_REDIS_DATABASE: 0
-      KAFKA_DLQ_TOPIC_NAME: "dlq_messages"
-      KAFKA_USQ_TOPIC_NAME: "usq_messages"
-    volumes:
-      - ./certs:/certs:ro
-      - ./certs_v2:/certs_v2:ro
-    depends_on:
-      broker-1:
-        condition: service_started
-      broker-2:
-        condition: service_started
-      broker-3:
-        condition: service_started
-#      clickhouse-server:
-#        condition: service_healthy
-    networks:
-      - default
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 30s
+##      SPRING_DATASOURCE_CLICKHOUSE_URL: "jdbc:clickhouse://clickhouse-server:8123/default"
+##      SPRING_DATASOURCE_CLICKHOUSE_USERNAME: "default"
+##      SPRING_DATASOURCE_CLICKHOUSE_PASSWORD: "default"
+#      SPRING_DATA_REDIS_HOST: redis-for-kafka
+#      SPRING_DATA_REDIS_PORT: 6379
+#      SPRING_DATA_REDIS_TIMEOUT: 5000
+#      SPRING_DATA_REDIS_DATABASE: 0
+#      KAFKA_DLQ_TOPIC_NAME: "dlq_messages"
+#      KAFKA_USQ_TOPIC_NAME: "usq_messages"
+#    volumes:
+#      - ./certs:/certs:ro
+#      - ./certs_v2:/certs_v2:ro
+#    depends_on:
+#      broker-1:
+#        condition: service_started
+#      broker-2:
+#        condition: service_started
+#      broker-3:
+#        condition: service_started
+##      clickhouse-server:
+##        condition: service_healthy
+#    networks:
+#      - default
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+#      interval: 15s
+#      timeout: 5s
+#      retries: 3
+#      start_period: 30s
 
 #------------------------------------------------------------------------- fs-consumer-raw-dump-local-service----------------------------
   fs-consumer-raw-dump-local:
@@ -436,19 +448,19 @@ services:
     environment:
       #-->> local Click -------------------------------------------------------------
       ###CH_URL: jdbc:clickhouse://localhost:8123/default
-#      CH_URL: "jdbc:clickhouse://clickhouse-server:8123/default?compress=1&decompress=1&compression=lz4"
-      CH_URL: "jdbc:clickhouse://clickhouse-server:8123/default"
-      CH_PORT: 8443
-      CH_USER: default
-      CH_SECURITY_PROTOCOL: NO
-      CH_PASSWORD: default
+##      CH_URL: "jdbc:clickhouse://clickhouse-server:8123/default?compress=1&decompress=1&compression=lz4"
+#      CH_URL: "jdbc:clickhouse://clickhouse-server:8123/default"
+#      CH_PORT: 8443
+#      CH_USER: default
+#      CH_SECURITY_PROTOCOL: NO
+#      CH_PASSWORD: default
       #-->> local Click  -------------------------------------------------------------
 
 #      CH_URL: "jdbc:clickhouse://stpimc-00chp004.innodev.local:8443,stpimc-00chp011.innodev.local:8443,stpimc-00chp003.innodev.local:8443,stpimc-00chp001.innodev.local:8443,stpimc-00chp012.innodev.local:8443,stpimc-00chp005.innodev.local:8443/default?ssl=true&sslMode=STRICT"
-#      CH_URL: "jdbc:clickhouse://stpimc-00chp004.innodev.local:8443/default?ssl=true&sslMode=STRICT"
-#      CH_USER: admin
-#      CH_PASSWORD: "Tr^o513F0%OkVo6Q(@MZPu!SDzGXwAR@RK~H(YPdtKi*pHzGmJhhQ$(4IqXfeegMn"
-#      CH_SECURITY_PROTOCOL: SSL
+      CH_URL: "jdbc:clickhouse://stpimc-00chp004.innodev.local:8443/default?ssl=true&sslMode=STRICT"
+      CH_USER: admin
+      CH_PASSWORD: "Tr^o513F0%OkVo6Q(@MZPu!SDzGXwAR@RK~H(YPdtKi*pHzGmJhhQ$(4IqXfeegMn"
+      CH_SECURITY_PROTOCOL: SSL
 
       CH_ENABLE_QUORUM_INSERT: false
       CH_QUORUM_SIZE: 1
@@ -644,196 +656,269 @@ services:
 #      start_period: 30s
 
 
-  #------------------------------------------------------------------------- fs-consumer-raw-dump-local-service-2----------------------------
-  fs-consumer-raw-dump-local-2:
-    image: st45/fs-consumer-raw-dump:latest
-    container_name: fs-consumer-raw-dump-local-service-2
+#  #------------------------------------------------------------------------- fs-consumer-raw-dump-local-service-2----------------------------
+#  fs-consumer-raw-dump-local-2:
+#    image: st45/fs-consumer-raw-dump:latest
+#    container_name: fs-consumer-raw-dump-local-service-2
+#    ports:
+#      - "8085:8080"
+#    environment:
+#      #-->> local Click -------------------------------------------------------------
+#      ###CH_URL: jdbc:clickhouse://localhost:8123/default
+#      CH_URL: jdbc:clickhouse://clickhouse-server:8123/default
+#      CH_PORT: 8443
+#      CH_USER: default
+#      CH_SECURITY_PROTOCOL: NO
+#      CH_PASSWORD: default
+#      #-->> local Click  -------------------------------------------------------------
+#
+#      #      CH_URL: "jdbc:clickhouse://stpimc-00chp009.innodev.local:8443,stpimc-00chp011.innodev.local:8443,stpimc-00chp003.innodev.local:8443,stpimc-00chp001.innodev.local:8443,stpimc-00chp012.innodev.local:8443,stpimc-00chp005.innodev.local:8443/default?ssl=true&sslMode=STRICT"
+#      #      CH_USER: admin
+#      #      CH_SECURITY_PROTOCOL: SSL
+#
+#      CH_ENABLE_QUORUM_INSERT: false
+#      CH_QUORUM_SIZE: 1
+#      CH_QUORUM_TIMEOUT_MS: 60000
+#
+#      FETCH_MAX_BYTES_CONFIG: 52428800
+#      MAX_PARTITION_FETCH_BYTES_CONFIG: 45048576
+#      FETCH_MIN_BYTES_CONFIG: 1048576
+#      FETCH_MAX_WAIT_MS_CONFIG: 10000
+#      MAX_POLL_RECORDS_CONFIG: 8000
+#      MIN_POLL_INTERVAL_MS: 2000
+#      SCHEDULED_FLUSH_MC_CONFIG: 1000
+#      CH_DRIVER_CLASS_NAME: com.clickhouse.jdbc.ClickHouseDriver
+#      CLICKHOUSE_RETRY_MAX_ATTEMPTS: 5
+#      CLICKHOUSE_RETRY_INITIAL_DELAY_MS: 1000
+#      CLICKHOUSE_RETRY_MULTIPLIER: 2.0
+#      CONSUMER_CH_MIN_BATCH_SIZE_ROW: 100
+#      CONSUMER_CH_BATCH_RECOVERY_PERIOD_MS: 300000
+#      CONSUMER_CH_BATCH_GROWTH_FACTOR: 1.25
+#      CONSUMER_CH_BATCH_DECREASE_FACTOR: 1.25
+#
+#      KAFKA_CONSUMER_BOOTSTRAP_SERVERS: broker-1:19092,broker-2:19092,broker-3:19092
+#      #      KAFKA_CONSUMER_BOOTSTRAP_SERVERS: stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092
+#      KAFKA_PROPERTIES_SECURITY_PROTOCOL: NO_SSL
+#      #      KAFKA_PROPERTIES_SECURITY_PROTOCOL: SSL
+#      KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: /certs_v2/truststore.pfx
+#      KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: 'n0MtVs!wafe0w'
+#      KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: /certs_v2/keystore.pfx
+#      KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: 'n0MtVs!wafe0w'
+#      KAFKA_PROPERTIES_SSL_KEY_PASSWORD: 'n0MtVs!wafe0w'
+#
+#      KAFKA_PRODUCER_BOOTSTRAP_SERVERS: broker-1:19092,broker-2:19092,broker-3:19092
+#      #      KAFKA_PRODUCER_BOOTSTRAP_SERVERS: stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092
+#      KAFKA_PROPERTIES_PRODUCER_SECURITY_PROTOCOL: NO_SSL
+#      #      KAFKA_PROPERTIES_PRODUCER_SECURITY_PROTOCOL: SSL
+#      KAFKA_PROPERTIES_PRODUCER_SSL_TRUSTSTORE_LOCATION: /certs_v2/truststore.pfx
+#      KAFKA_PROPERTIES_PRODUCER_SSL_TRUSTSTORE_PASSWORD: 'n0MtVs!wafe0w'
+#      KAFKA_PROPERTIES_PRODUCER_SSL_KEYSTORE_LOCATION: /certs_v2/keystore.pfx
+#      KAFKA_PROPERTIES_PRODUCER_SSL_KEYSTORE_PASSWORD: 'n0MtVs!wafe0w'
+#      KAFKA_PROPERTIES_PRODUCER_SSL_KEY_PASSWORD: 'n0MtVs!wafe0w'
+#
+#      JOURNALING_KAFKA_TOPIC: fs_test01
+#      JOURNALING_KAFKA_BOOTSTRAP_SERVERS: stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092
+#      JOURNALING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: SSL
+#      JOURNALING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: /certs_v2/truststore.pfx
+#      JOURNALING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: 'n0MtVs!wafe0w'
+#      JOURNALING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: /certs_v2/keystore.pfx
+#      JOURNALING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: 'n0MtVs!wafe0w'
+#      JOURNALING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: 'n0MtVs!wafe0w'
+#      JOURNALING_KAFKA_ACKS: 1
+#      JOURNALING_KAFKA_RETRIES: 3
+#      JOURNALING_KAFKA_DELIVERY_TIMEOUT: 120000
+#
+#      JOURNALING_APP_NAME: fs-consumer-raw-dump
+#      POD_NAMESPACE: journaling_namespace_FS
+#      JOURNALING_RIS_CODE: risCodeFS
+#      JOURNALING_PROJECT_CODE: projectCodeFS
+#      JOURNALING_APP_TYPE: JAVA
+#      JOURNALING_ENV_TYPE: K8S
+#      POD_IP: hostNameFS_2
+#      JOURNALING_TSLG_CLIENT_VERSION: tslgClientVersionFS
+#      JOURNALING_TSLG_SERVER_VERSION: tslgServerVersionFS
+#      POD_NAME: podName002
+#      NODE_IP: VM_host_name002
+#
+#      JOURNALING_SOCKET_HOST: 127.0.0.1
+#      JOURNALING_SOCKET_PORT: 5170
+#      JOURNALING_SOCKET_RECONNECTION_DELAY_MILLIS: 5000
+#      JOURNALING_SOCKET_LOCATION_INFO_ENABLED: false
+#
+#      PRODUCER_PROPERTIES_ACKS_CONFIG: all
+#      PRODUCER_PROPERTIES_ENABLE_IDEMPOTENCE_CONFIG: true
+#      PRODUCER_PROPERTIES_MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION: 5
+#      PRODUCER_PROPERTIES_RETRY_BACKOFF_MS_CONFIG: 100
+#      PRODUCER_PROPERTIES_LINGER_MS_CONFIG: 0
+#      PRODUCER_PROPERTIES_BATCH_SIZE_CONFIG: 0
+#      PRODUCER_PROPERTIES_BUFFER_MEMORY_CONFIG: 33554432
+#      PRODUCER_PROPERTIES_COMPRESSION_TYPE_CONFIG: snappy
+#      PRODUCER_PROPERTIES_MAX_REQUEST_SIZE_CONFIG: 6291456
+#      PRODUCER_PROPERTIES_DELIVERY_TIMEOUT_MS_CONFIG: 300000
+#      PRODUCER_PROPERTIES_REQUEST_TIMEOUT_MS_CONFIG: 60000
+#      PRODUCER_PROPERTIES_MAX_BLOCK_MS_CONFIG: 60000
+#      PRODUCER_PROPERTIES_WAITING_TIME_FOR_BATCH_SENT_TO_USQ_SEC: 30
+#
+#      KAFKA_DLQ_TOPIC_NAME: dlq_messages
+#      KAFKA_USQ_TOPIC_NAME: fs_test01_dlq
+#      SERVICE_PROPERTIES_ADD_ROW_BATCH_INFO: 2000
+#      SERVICE_PROPERTIES_JSON_TO_FLAT: 0
+#      SERVICE_PROPERTIES_VALIDATING_MSG_TYPE_COLUMN: 1
+#      SERVICE_PROPERTIES_INSTANCE_ID: usq-instanceId-n1
+#      SERVICE_PROPERTIES_HIKARI_LOG_POOL_STATS_INTERVAL_MS: 30000
+#      SERVICE_PROPERTIES_FREQUENCY_PRINTING_BATCH_LOG: 3
+#      SERVICE_PROPERTIES_SLOW_CLICKHOUSE_INSERT_PRINTING_LOG_MS: 5000
+#
+##      JAVA_TOOL_OPTIONS: >
+##        -Djavax.net.ssl.trustStore=/certs_v2/truststore.jks
+##        -Djavax.net.ssl.trustStorePassword=n0MtVs!wafe0w
+##        -Djavax.net.ssl.keyStore=/certs_v2/keystore.jks
+##        -Djavax.net.ssl.keyStorePassword=n0MtVs!wafe0w
+##        -Djavax.net.debug=ssl
+#
+#      PRINT_MESSAGE: true
+#      CONSUMER_AUTO_START: false
+#      CONSUMER_TOPIC: fs_test03_dlq
+#      CONSUMER_GROUP_ID: fs-raw-dump-group-3
+#      CONSUMER_TARGET_DB: feature_store
+#      CONSUMER_TARGET_TABLE: raw_messages_replacing
+#      CONSUMER_BATCH_SIZE: 8000
+#      CONSUMER_BATCH_TIMEOUT_MS: 45000
+#
+#      FAILOVER_USQ_TOPIC_ENABLED: false
+#      FAILOVER_USQ_TOPIC_NAME: fs_test03_dlq
+#      FAILOVER_HEALTH_CHECK_INTERVAL_MS: 5000
+#      FAILOVER_POLLING_DELAY_FOR_MODE_HEALTH_CHECK_MS: 5000
+#      FAILOVER_STABLE_CHECKS_REQUIRED: 3
+#      FAILOVER_USQ_STABLE_CHECKS_REQUIRED: 3
+#      FAILOVER_USQ_MAX_RETRY_ATTEMPTS: 5
+#      FAILOVER_USQ_INITIAL_RETRY_DELAY_MS: 1000
+#      FAILOVER_USQ_RETRY_MULTIPLIER: 2.0
+#      FAILOVER_USQ_SENDING_TIMEOUT_EXCEPTION_MS: 2000
+#
+#      HEARTBEAT_INTERVAL_MS_CONFIG: 3000
+#      SESSION_TIMEOUT_MS_CONFIG: 30000
+#      MAX_POLL_INTERVAL_MS_CONFIG: 900000
+#
+#      VALIDATION_HEADER_BUSINESS_CREATE_DTTM: true
+#      VALIDATION_HEADER_BUSINESS_UPDATE_DTTM: true
+#      VALIDATION_HEADER_MESSAGE_ID: true
+#      VALIDATION_HEADER_BUSINESS_ID: true
+#      VALIDATION_HEADER_SRC_SYSTEM_CODE: true
+#      VALIDATION_HEADER_BUSINESS_DATA_NAME: true
+#      VALIDATION_HEADER_DATA_FORMAT_NAME: true
+#
+#      LOG_LEVEL_ROOT: INFO
+#      LOG_LEVEL_APP: DEBUG
+#      LOG_LEVEL_KAFKA: WARN
+#      LOG_LEVEL_SPRING: INFO
+#      LOG_LEVEL_JDBC: INFO
+#
+#      HIKARI_CONNECTION_TIMEOUT: 1000
+#      HIKARI_VALIDATION_TIMEOUT: 3000
+#      HIKARI_IDLE_TIMEOUT: 60000
+#      HIKARI_MAX_LIFETIME: 1800000
+#      HIKARI_MINIMUM_IDLE: 1
+#      HIKARI_MAXIMUM_POOL_SIZE: 5
+#      HIKARI_DATA_SOURCE_PROPERTIES_COMPRESS: true
+#      HIKARI_DATA_SOURCE_PROPERTIES_DECOMPRESS: true
+#      HIKARI_DATA_SOURCE_PROPERTIES_COMPRESSION: lz4
+#
+#      MONITORING_PROMETHEUS_PUSHGATEWAY_ENABLED: false
+#      MONITORING_SERVICE_ENVIRONMENT: dev-local
+#      MONITORING_PROMETHEUS_PUSHGATEWAY_URL: http://pushgateway:9091
+#      MONITORING_PROMETHEUS_PUSHGATEWAY_PUSH_RATE: 10s
+#      MONITORING_STATELESS_REPLICA: tslg-prometheus-5596f9b858-2fcnp2
+#      MONITORING_TSAM_CLUSTER: tslg-prometheus2
+#      MONITORING_TSAM_FEDERATION_TYPE: plan-c_2
+#
+#      CH_TRUSTSTORE_PASSWORD: n0MtVs!wafe0w
+#      CH_KEYSTORE_PASSWORD: n0MtVs!wafe0w
+#      CH_KEY_PASSWORD: n0MtVs!wafe0w
+#
+#      JSON_TO_FLAT_NODE_DELIMITER: .
+#      JSON_TO_FLAT_RAW_FALLBACK_DB_NAME: raw_fallback_db
+#      JSON_TO_FLAT_RAW_FALLBACK_TABLE_NAME: raw_fallback_table
+#      JSON_TO_FLAT_JSON_FIELD_MAPPING_DB_NAME: feature_store
+#      JSON_TO_FLAT_JSON_FIELD_MAPPING_TABLE_NAME: json_field_mapping
+#
+#      TARGET_TABLE_METADATA_FROM_HEADERS: true
+#      TARGET_TABLE_METADATA_SRC_SYSTEM_CODE: src_system_code_undefined_s2
+#      TARGET_TABLE_METADATA_BUSINESS_DATA_NAME: business_data_name_undefined_s2
+#      TARGET_TABLE_METADATA_DATA_FORMAT_NAME: data_format_name_undefined_s2
+#
+#    volumes:
+#      - ./certs:/certs:ro
+#      - ./certs_v2:/certs_v2:ro
+#    depends_on:
+#      broker-1:
+#        condition: service_started
+#      broker-2:
+#        condition: service_started
+#      broker-3:
+#        condition: service_started
+#    #      clickhouse-server:
+#    #        condition: service_healthy
+#    networks:
+#      - default
+##    healthcheck:
+##      test: ["CMD", "curl", "-f", "http://localhost:8085/actuator/health"]
+##      interval: 10s
+##      timeout: 5s
+##      retries: 3
+##      start_period: 30s
+
+
+  #------------------------------------------------------------------------- fs-backfill-service-1----------------------------
+  fs-backfill-service-1:
+    image: st45/fs-backfill-service:dev
+    container_name: fs-backfill-service-1
     ports:
       - "8085:8080"
     environment:
       #-->> local Click -------------------------------------------------------------
       ###CH_URL: jdbc:clickhouse://localhost:8123/default
-      CH_URL: jdbc:clickhouse://clickhouse-server:8123/default
-      CH_PORT: 8443
-      CH_USER: default
-      CH_SECURITY_PROTOCOL: NO
-      CH_PASSWORD: default
+#      CH_URL: jdbc:clickhouse://clickhouse-server:8123/default
+#      CH_PORT: 8443
+#      BACKFILL_CH_USER: default
+#      BACKFILL_CH_PASSWORD: default
       #-->> local Click  -------------------------------------------------------------
 
-      #      CH_URL: "jdbc:clickhouse://stpimc-00chp009.innodev.local:8443,stpimc-00chp011.innodev.local:8443,stpimc-00chp003.innodev.local:8443,stpimc-00chp001.innodev.local:8443,stpimc-00chp012.innodev.local:8443,stpimc-00chp005.innodev.local:8443/default?ssl=true&sslMode=STRICT"
-      #      CH_USER: admin
-      #      CH_SECURITY_PROTOCOL: SSL
+      #CH
+      BACKFILL_CH_HTTPS: true
+      BACKFILL_CH_TIMEOUT_SEC: 600
+#      CH_HEALTH_CHECK_URL: jdbc:clickhouse://clickhouse-server:8123/default
+#      CH_HEALTH_CHECK_URL: "jdbc:clickhouse://stpimc-00chp004.innodev.local:8443/default?ssl=true&sslMode=STRICT"
+      CH_HEALTH_CHECK_URL: "jdbc:clickhouse://stfsms-00chp003.innodev.local:8443/default?ssl=true&sslMode=STRICT"
+      BACKFILL_CH_USER: admin
+#      BACKFILL_CH_PASSWORD: "Tr^o513F0%OkVo6Q(@MZPu!SDzGXwAR@RK~H(YPdtKi*pHzGmJhhQ$(4IqXfeegMn"
+      BACKFILL_CH_PASSWORD: "cn2RdmRvx7C5^sf92E_BuwRlljtzK)Lja)S(uB#z1b#0C56myASb6s*ZE1)agHEKqjGmqe"
 
-      CH_ENABLE_QUORUM_INSERT: false
-      CH_QUORUM_SIZE: 1
-      CH_QUORUM_TIMEOUT_MS: 60000
+      JAVA_TOOL_OPTIONS: >
+        -Djavax.net.ssl.trustStore=/certs_v2/truststore.jks
+        -Djavax.net.ssl.trustStorePassword=n0MtVs!wafe0w
+        -Djavax.net.ssl.keyStore=/certs_v2/keystore.jks
+        -Djavax.net.ssl.keyStorePassword=n0MtVs!wafe0w
+        -Djavax.net.debug=ssl
 
-      FETCH_MAX_BYTES_CONFIG: 52428800
-      MAX_PARTITION_FETCH_BYTES_CONFIG: 45048576
-      FETCH_MIN_BYTES_CONFIG: 1048576
-      FETCH_MAX_WAIT_MS_CONFIG: 10000
-      MAX_POLL_RECORDS_CONFIG: 8000
-      MIN_POLL_INTERVAL_MS: 2000
-      SCHEDULED_FLUSH_MC_CONFIG: 1000
-      CH_DRIVER_CLASS_NAME: com.clickhouse.jdbc.ClickHouseDriver
-      CLICKHOUSE_RETRY_MAX_ATTEMPTS: 5
-      CLICKHOUSE_RETRY_INITIAL_DELAY_MS: 1000
-      CLICKHOUSE_RETRY_MULTIPLIER: 2.0
-      CONSUMER_CH_MIN_BATCH_SIZE_ROW: 100
-      CONSUMER_CH_BATCH_RECOVERY_PERIOD_MS: 300000
-      CONSUMER_CH_BATCH_GROWTH_FACTOR: 1.25
-      CONSUMER_CH_BATCH_DECREASE_FACTOR: 1.25
 
-      KAFKA_CONSUMER_BOOTSTRAP_SERVERS: broker-1:19092,broker-2:19092,broker-3:19092
-      #      KAFKA_CONSUMER_BOOTSTRAP_SERVERS: stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092
-      KAFKA_PROPERTIES_SECURITY_PROTOCOL: NO_SSL
-      #      KAFKA_PROPERTIES_SECURITY_PROTOCOL: SSL
-      KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: /certs_v2/truststore.pfx
-      KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: 'n0MtVs!wafe0w'
-      KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: /certs_v2/keystore.pfx
-      KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: 'n0MtVs!wafe0w'
-      KAFKA_PROPERTIES_SSL_KEY_PASSWORD: 'n0MtVs!wafe0w'
+#      BACKFILL_CH_PASSWORD: "cn2RdmRvx7C5^sf92E_BuwRlljtzK)Lja)S(uB#z1b#0C56myASb6s*ZE1)agHEKqjGmqe"
 
-      KAFKA_PRODUCER_BOOTSTRAP_SERVERS: broker-1:19092,broker-2:19092,broker-3:19092
-      #      KAFKA_PRODUCER_BOOTSTRAP_SERVERS: stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092
-      KAFKA_PROPERTIES_PRODUCER_SECURITY_PROTOCOL: NO_SSL
-      #      KAFKA_PROPERTIES_PRODUCER_SECURITY_PROTOCOL: SSL
-      KAFKA_PROPERTIES_PRODUCER_SSL_TRUSTSTORE_LOCATION: /certs_v2/truststore.pfx
-      KAFKA_PROPERTIES_PRODUCER_SSL_TRUSTSTORE_PASSWORD: 'n0MtVs!wafe0w'
-      KAFKA_PROPERTIES_PRODUCER_SSL_KEYSTORE_LOCATION: /certs_v2/keystore.pfx
-      KAFKA_PROPERTIES_PRODUCER_SSL_KEYSTORE_PASSWORD: 'n0MtVs!wafe0w'
-      KAFKA_PROPERTIES_PRODUCER_SSL_KEY_PASSWORD: 'n0MtVs!wafe0w'
+#      CH_TRUSTSTORE_PASSWORD: n0MtVs!wafe0w
+#      CH_KEYSTORE_PASSWORD: n0MtVs!wafe0w
+#      CH_KEY_PASSWORD: n0MtVs!wafe0w
 
-      JOURNALING_KAFKA_TOPIC: fs_test01
-      JOURNALING_KAFKA_BOOTSTRAP_SERVERS: stpimc-00kfp002.innodev.local:9092,stpimc-00kfp003.innodev.local:9092,stpimc-00kfp004.innodev.local:9092
-      JOURNALING_KAFKA_PROPERTIES_SECURITY_PROTOCOL: SSL
-      JOURNALING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_LOCATION: /certs_v2/truststore.pfx
-      JOURNALING_KAFKA_PROPERTIES_SSL_TRUSTSTORE_PASSWORD: 'n0MtVs!wafe0w'
-      JOURNALING_KAFKA_PROPERTIES_SSL_KEYSTORE_LOCATION: /certs_v2/keystore.pfx
-      JOURNALING_KAFKA_PROPERTIES_SSL_KEYSTORE_PASSWORD: 'n0MtVs!wafe0w'
-      JOURNALING_KAFKA_PROPERTIES_SSL_KEY_PASSWORD: 'n0MtVs!wafe0w'
-      JOURNALING_KAFKA_ACKS: 1
-      JOURNALING_KAFKA_RETRIES: 3
-      JOURNALING_KAFKA_DELIVERY_TIMEOUT: 120000
 
-      JOURNALING_APP_NAME: fs-consumer-raw-dump
-      POD_NAMESPACE: journaling_namespace_FS
-      JOURNALING_RIS_CODE: risCodeFS
-      JOURNALING_PROJECT_CODE: projectCodeFS
-      JOURNALING_APP_TYPE: JAVA
-      JOURNALING_ENV_TYPE: K8S
-      POD_IP: hostNameFS_2
-      JOURNALING_TSLG_CLIENT_VERSION: tslgClientVersionFS
-      JOURNALING_TSLG_SERVER_VERSION: tslgServerVersionFS
-      POD_NAME: podName002
-      NODE_IP: VM_host_name002
+#      PG
+      BACKFILL_PG_URL: jdbc:postgresql://stpimc-00pgp001.innodev.local:5432/fs2_meta_01
+      BACKFILL_PG_USER: fs2_meta_01_admin
+      BACKFILL_PG_PASSWORD: "oGAPgzHM_8HnQ2onPO-oaQqta9hXUKZbWk-31q68EYajG1-rdh2P3FBbsU2EiWUkrFx4PonYlG"
 
-      JOURNALING_SOCKET_HOST: 127.0.0.1
-      JOURNALING_SOCKET_PORT: 5170
-      JOURNALING_SOCKET_RECONNECTION_DELAY_MILLIS: 5000
-      JOURNALING_SOCKET_LOCATION_INFO_ENABLED: false
 
-      PRODUCER_PROPERTIES_ACKS_CONFIG: all
-      PRODUCER_PROPERTIES_ENABLE_IDEMPOTENCE_CONFIG: true
-      PRODUCER_PROPERTIES_MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION: 5
-      PRODUCER_PROPERTIES_RETRY_BACKOFF_MS_CONFIG: 100
-      PRODUCER_PROPERTIES_LINGER_MS_CONFIG: 0
-      PRODUCER_PROPERTIES_BATCH_SIZE_CONFIG: 0
-      PRODUCER_PROPERTIES_BUFFER_MEMORY_CONFIG: 33554432
-      PRODUCER_PROPERTIES_COMPRESSION_TYPE_CONFIG: snappy
-      PRODUCER_PROPERTIES_MAX_REQUEST_SIZE_CONFIG: 6291456
-      PRODUCER_PROPERTIES_DELIVERY_TIMEOUT_MS_CONFIG: 300000
-      PRODUCER_PROPERTIES_REQUEST_TIMEOUT_MS_CONFIG: 60000
-      PRODUCER_PROPERTIES_MAX_BLOCK_MS_CONFIG: 60000
-      PRODUCER_PROPERTIES_WAITING_TIME_FOR_BATCH_SENT_TO_USQ_SEC: 30
-
-      KAFKA_DLQ_TOPIC_NAME: dlq_messages
-      KAFKA_USQ_TOPIC_NAME: fs_test01_dlq
-      SERVICE_PROPERTIES_ADD_ROW_BATCH_INFO: 2000
-      SERVICE_PROPERTIES_JSON_TO_FLAT: 0
-      SERVICE_PROPERTIES_VALIDATING_MSG_TYPE_COLUMN: 1
-      SERVICE_PROPERTIES_INSTANCE_ID: usq-instanceId-n1
-      SERVICE_PROPERTIES_HIKARI_LOG_POOL_STATS_INTERVAL_MS: 30000
-      SERVICE_PROPERTIES_FREQUENCY_PRINTING_BATCH_LOG: 3
-      SERVICE_PROPERTIES_SLOW_CLICKHOUSE_INSERT_PRINTING_LOG_MS: 5000
-
-#      JAVA_TOOL_OPTIONS: >
-#        -Djavax.net.ssl.trustStore=/certs_v2/truststore.jks
-#        -Djavax.net.ssl.trustStorePassword=n0MtVs!wafe0w
-#        -Djavax.net.ssl.keyStore=/certs_v2/keystore.jks
-#        -Djavax.net.ssl.keyStorePassword=n0MtVs!wafe0w
-#        -Djavax.net.debug=ssl
-
-      PRINT_MESSAGE: true
-      CONSUMER_AUTO_START: false
-      CONSUMER_TOPIC: fs_test03_dlq
-      CONSUMER_GROUP_ID: fs-raw-dump-group-3
-      CONSUMER_TARGET_DB: feature_store
-      CONSUMER_TARGET_TABLE: raw_messages_replacing
-      CONSUMER_BATCH_SIZE: 8000
-      CONSUMER_BATCH_TIMEOUT_MS: 45000
-
-      FAILOVER_USQ_TOPIC_ENABLED: false
-      FAILOVER_USQ_TOPIC_NAME: fs_test03_dlq
-      FAILOVER_HEALTH_CHECK_INTERVAL_MS: 5000
-      FAILOVER_POLLING_DELAY_FOR_MODE_HEALTH_CHECK_MS: 5000
-      FAILOVER_STABLE_CHECKS_REQUIRED: 3
-      FAILOVER_USQ_STABLE_CHECKS_REQUIRED: 3
-      FAILOVER_USQ_MAX_RETRY_ATTEMPTS: 5
-      FAILOVER_USQ_INITIAL_RETRY_DELAY_MS: 1000
-      FAILOVER_USQ_RETRY_MULTIPLIER: 2.0
-      FAILOVER_USQ_SENDING_TIMEOUT_EXCEPTION_MS: 2000
-
-      HEARTBEAT_INTERVAL_MS_CONFIG: 3000
-      SESSION_TIMEOUT_MS_CONFIG: 30000
-      MAX_POLL_INTERVAL_MS_CONFIG: 900000
-
-      VALIDATION_HEADER_BUSINESS_CREATE_DTTM: true
-      VALIDATION_HEADER_BUSINESS_UPDATE_DTTM: true
-      VALIDATION_HEADER_MESSAGE_ID: true
-      VALIDATION_HEADER_BUSINESS_ID: true
-      VALIDATION_HEADER_SRC_SYSTEM_CODE: true
-      VALIDATION_HEADER_BUSINESS_DATA_NAME: true
-      VALIDATION_HEADER_DATA_FORMAT_NAME: true
-
-      LOG_LEVEL_ROOT: INFO
-      LOG_LEVEL_APP: DEBUG
-      LOG_LEVEL_KAFKA: WARN
-      LOG_LEVEL_SPRING: INFO
-      LOG_LEVEL_JDBC: INFO
-
-      HIKARI_CONNECTION_TIMEOUT: 1000
-      HIKARI_VALIDATION_TIMEOUT: 3000
-      HIKARI_IDLE_TIMEOUT: 60000
-      HIKARI_MAX_LIFETIME: 1800000
-      HIKARI_MINIMUM_IDLE: 1
-      HIKARI_MAXIMUM_POOL_SIZE: 5
-      HIKARI_DATA_SOURCE_PROPERTIES_COMPRESS: true
-      HIKARI_DATA_SOURCE_PROPERTIES_DECOMPRESS: true
-      HIKARI_DATA_SOURCE_PROPERTIES_COMPRESSION: lz4
-
-      MONITORING_PROMETHEUS_PUSHGATEWAY_ENABLED: false
-      MONITORING_SERVICE_ENVIRONMENT: dev-local
-      MONITORING_PROMETHEUS_PUSHGATEWAY_URL: http://pushgateway:9091
-      MONITORING_PROMETHEUS_PUSHGATEWAY_PUSH_RATE: 10s
-      MONITORING_STATELESS_REPLICA: tslg-prometheus-5596f9b858-2fcnp2
-      MONITORING_TSAM_CLUSTER: tslg-prometheus2
-      MONITORING_TSAM_FEDERATION_TYPE: plan-c_2
-
-      CH_TRUSTSTORE_PASSWORD: n0MtVs!wafe0w
-      CH_KEYSTORE_PASSWORD: n0MtVs!wafe0w
-      CH_KEY_PASSWORD: n0MtVs!wafe0w
-
-      JSON_TO_FLAT_NODE_DELIMITER: .
-      JSON_TO_FLAT_RAW_FALLBACK_DB_NAME: raw_fallback_db
-      JSON_TO_FLAT_RAW_FALLBACK_TABLE_NAME: raw_fallback_table
-      JSON_TO_FLAT_JSON_FIELD_MAPPING_DB_NAME: feature_store
-      JSON_TO_FLAT_JSON_FIELD_MAPPING_TABLE_NAME: json_field_mapping
-
-      TARGET_TABLE_METADATA_FROM_HEADERS: true
-      TARGET_TABLE_METADATA_SRC_SYSTEM_CODE: src_system_code_undefined_s2
-      TARGET_TABLE_METADATA_BUSINESS_DATA_NAME: business_data_name_undefined_s2
-      TARGET_TABLE_METADATA_DATA_FORMAT_NAME: data_format_name_undefined_s2
+      #BF
+      WORKER_NAME: worker_1
+      BACKFILL_POLL_INTERVAL_MS: 5000
+      BACKFILL_PG_SCHEMA: bf
 
     volumes:
       - ./certs:/certs:ro
@@ -849,12 +934,7 @@ services:
     #        condition: service_healthy
     networks:
       - default
-#    healthcheck:
-#      test: ["CMD", "curl", "-f", "http://localhost:8085/actuator/health"]
-#      interval: 10s
-#      timeout: 5s
-#      retries: 3
-#      start_period: 30s
+
 
 volumes:
   clickhouse_data:
